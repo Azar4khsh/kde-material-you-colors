@@ -60,6 +60,57 @@ Help/Support/Discussion about my projects
 - Pywal support to theme other programs using Material You Colors
 - Basic KSyntaxHighlighting support (Kate, KWrite, KDevelop...)
 
+#### Pywal16 templates
+
+When Pywal integration is enabled (`pywal = True` in the configuration), KDE Material You Colors passes the active Material You light or dark scheme to Pywal16. User templates placed in `~/.config/wal/templates/` are rendered to `~/.cache/wal/` whenever Pywal colors are updated. These are Pywal16's default paths; `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, and `PYWAL_CACHE_DIR` can change them.
+
+Alongside Pywal's usual variables, the complete Material You scheme is available to templates with the `material_` prefix. The prefix avoids collisions with Pywal's own variables; for example, `{material_background}` is the Material You background role, while `{background}` remains Pywal's terminal background.
+
+Example template:
+
+```ini
+background = {material_surface}
+foreground = {material_onSurface}
+accent = {material_primary}
+accent_text = {material_onPrimary}
+surface_container = {material_surfaceContainer}
+```
+
+The suffix is the case-sensitive Material You role name. The exact set depends on the installed Material Color Utilities version; the current roles are:
+
+- **Background and surfaces:** `background`, `onBackground`, `surface`, `surfaceDim`, `surfaceBright`, `surfaceContainerLowest`, `surfaceContainerLow`, `surfaceContainer`, `surfaceContainerHigh`, `surfaceContainerHighest`, `onSurface`, `surfaceVariant`, `onSurfaceVariant`.
+- **Outlines and effects:** `outline`, `outlineVariant`, `inverseSurface`, `inverseOnSurface`, `shadow`, `scrim`, `surfaceTint`.
+- **Primary:** `primary`, `primaryDim`, `onPrimary`, `primaryContainer`, `onPrimaryContainer`, `inversePrimary`, `primaryFixed`, `primaryFixedDim`, `onPrimaryFixed`, `onPrimaryFixedVariant`.
+- **Secondary:** `secondary`, `secondaryDim`, `onSecondary`, `secondaryContainer`, `onSecondaryContainer`, `secondaryFixed`, `secondaryFixedDim`, `onSecondaryFixed`, `onSecondaryFixedVariant`.
+- **Tertiary:** `tertiary`, `tertiaryDim`, `onTertiary`, `tertiaryContainer`, `onTertiaryContainer`, `tertiaryFixed`, `tertiaryFixedDim`, `onTertiaryFixed`, `onTertiaryFixedVariant`.
+- **Error:** `error`, `errorDim`, `onError`, `errorContainer`, `onErrorContainer`.
+- **Palette key colors:** `primaryPaletteKeyColor`, `secondaryPaletteKeyColor`, `tertiaryPaletteKeyColor`, `neutralPaletteKeyColor`, `neutralVariantPaletteKeyColor`, `errorPaletteKeyColor`.
+
+#### Tonal palette variables
+
+KMYC also exports every generated tone from its six Material You tonal palettes. Use the variable format `{material_palette_<palette>_<tone>}`. The current implementation generates tone indices from `0` through `99` (inclusive).
+
+Available palette names:
+
+- `primary` — for example, `{material_palette_primary_40}`
+- `secondary` — for example, `{material_palette_secondary_40}`
+- `tertiary` — for example, `{material_palette_tertiary_40}`
+- `neutral` — for example, `{material_palette_neutral_95}`
+- `neutralVariant` — for example, `{material_palette_neutralVariant_40}`
+- `error` — for example, `{material_palette_error_40}`
+
+The tonal palette values are shared by the Light and Dark exports; the semantic Material You roles above change with the active scheme.
+
+Example template entries:
+
+```ini
+primary_tone_40 = {material_palette_primary_40}
+secondary_tone_80 = {material_palette_secondary_80}
+neutral_tone_95 = {material_palette_neutral_95}
+```
+
+For example, `material_primary` always refers to the primary role in the scheme currently exported to Pywal, whether that is the light or dark scheme.
+
 ### Theming options
 
 - Alternative Material You color selection if the wallpaper provides more than one

@@ -552,6 +552,16 @@ inactiveForeground={colors_dark['onSecondaryContainer']}
                     pywal_colors_light[0], tones_secondary[25], 0.88
                 ),
                 "cursor": colors_dark["onSurface"],
+                # Keep Material You roles separate from Pywal's own color names.
+                **{
+                    f"material_{name}": color
+                    for name, color in colors_light.items()
+                },
+                **{
+                    f"material_palette_{palette_name}_{tone}": color
+                    for palette_name, palette in colors["palettes"].items()
+                    for tone, color in enumerate(palette)
+                },
             },
             "colors": {
                 "color0": pywal_colors_light[0],
@@ -604,6 +614,16 @@ inactiveForeground={colors_dark['onSecondaryContainer']}
                     pywal_colors_dark[0], tones_secondary[90], 0.88
                 ),
                 "cursor": colors_dark["onSurface"],
+                # Keep Material You roles separate from Pywal's own color names.
+                **{
+                    f"material_{name}": color
+                    for name, color in colors_dark.items()
+                },
+                **{
+                    f"material_palette_{palette_name}_{tone}": color
+                    for palette_name, palette in colors["palettes"].items()
+                    for tone, color in enumerate(palette)
+                },
             },
             "colors": {
                 "color0": pywal_colors_dark[0],
