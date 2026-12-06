@@ -37,15 +37,16 @@ The tonal palette values are shared by the Light and Dark exports; the semantic 
 
 Templates can access both schemes independently of the active Plasma mode using `{material_light_<role>}` and `{material_dark_<role>}`. These variables use the same case-sensitive role names listed in the [Semantic colors](#semantic-colors) section.
 
-## Custom colors
+## State colors
 
-Custom colors are available through `{material_custom_<role>_<mode>_<variant>}`, where:
+The Breeze text-state colors (`link`, `visited`, `negative`, `neutral` and `positive`) follow the same naming as the roles above: `{material_state_<role>_<variant>}` for the active scheme, and `{material_light_state_<role>_<variant>}` / `{material_dark_state_<role>_<variant>}` for a specific mode.
 
-- `<role>` is the custom color name (for example, `link`).
-- `<mode>` is `light` or `dark`.
-- `<variant>` is `color`, `onColor`, `container`, or `onContainer`.
+- `<role>` is `link`, `visited`, `negative`, `neutral` or `positive`.
+- `<variant>` is `color`, `onColor`, `container` or `onContainer`.
 
-For the currently active scheme, use `{material_custom_<role>_active_<variant>}`.
+For example, `{material_state_negative_color}` and `{material_dark_state_link_onColor}`.
+
+> These are unrelated to the `custom_colors_list` option, which sets the ANSI colors used for text in Pywal, Konsole and KSyntaxHighlighting.
 
 ## Usage example
 
@@ -59,9 +60,9 @@ accent_text = {material_onPrimary}
 surface_container = {material_surfaceContainer}
 light_primary = {material_light_primary}
 dark_primary = {material_dark_primary}
-link_light = {material_custom_link_light_color}
-link_dark = {material_custom_link_dark_color}
-link_active = {material_custom_link_active_color}
+link_light = {material_light_state_link_color}
+link_dark = {material_dark_state_link_color}
+link_active = {material_state_link_color}
 primary_tone_40 = {material_palette_primary_40}
 secondary_tone_80 = {material_palette_secondary_80}
 neutral_tone_95 = {material_palette_neutral_95}

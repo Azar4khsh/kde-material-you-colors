@@ -44,14 +44,15 @@ def pywal_material_variables(colors_light, colors_dark, extras, palettes, mode):
     # Both schemes, for templates that manage light/dark on their own
     variables.update({f"material_light_{k}": v for k, v in colors_light.items()})
     variables.update({f"material_dark_{k}": v for k, v in colors_dark.items()})
-    # Custom semantic colors for both modes, plus the one matching `mode`
+    # State colors (link, visited, negative, neutral, positive). Same naming as
+    # the roles: the mode comes first and no mode means the active scheme.
     for role, modes in extras.items():
         for m in ("light", "dark"):
             for variant, color in modes[m].items():
-                variables[f"material_custom_{role}_{m}_{variant}"] = color
+                variables[f"material_{m}_state_{role}_{variant}"] = color
     for role, modes in extras.items():
         for variant, color in modes[mode].items():
-            variables[f"material_custom_{role}_active_{variant}"] = color
+            variables[f"material_state_{role}_{variant}"] = color
     # Roles of the active scheme
     variables.update({f"material_{k}": v for k, v in active.items()})
     # Tonal palettes (same for light and dark)

@@ -62,7 +62,7 @@ Help/Support/Discussion about my projects
 
 #### Pywal16 templates
 
-When Pywal integration is enabled (`pywal = True`), KDE Material You Colors makes Material You colors available to Pywal16 templates. This includes semantic colors, tonal palettes, and Light/Dark and custom color values.
+When Pywal integration is enabled (`pywal = True`), KDE Material You Colors makes Material You colors available to Pywal16 templates. This includes semantic colors, state colors (link, visited...), tonal palettes, and Light/Dark values.
 
 See the [Pywal16 template documentation](docs/pywal16-templates.md) for setup details, available variables, and usage examples.
 
