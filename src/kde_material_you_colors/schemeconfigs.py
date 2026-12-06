@@ -11,6 +11,11 @@ from kde_material_you_colors.utils.color_utils import (
 from kde_material_you_colors.utils import string_utils
 
 
+def _canonical_roles(scheme):
+    """Keep only canonical (camelCase) Material You role names."""
+    return {name: color for name, color in scheme.items() if "_" not in name}
+
+
 def pywal_material_variables(colors_light, colors_dark, extras, palettes, mode):
     """Material You variables exposed to Pywal16 templates.
 
@@ -27,6 +32,13 @@ def pywal_material_variables(colors_light, colors_dark, extras, palettes, mode):
     Returns:
         dict: variable name -> hex color
     """
+    # materialyoucolor can also expose snake_case aliases of the camelCase roles
+    # (on_surface -> onSurface) depending on its version. Only the canonical
+    # camelCase names are part of the template API. Role names are never
+    # snake_case themselves, so dropping anything with an underscore is enough
+    # and doesn't depend on a fixed set of roles.
+    colors_light = _canonical_roles(colors_light)
+    colors_dark = _canonical_roles(colors_dark)
     active = colors_light if mode == "light" else colors_dark
     variables = {}
     # Both schemes, for templates that manage light/dark on their own
