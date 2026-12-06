@@ -68,4 +68,15 @@ secondary_tone_80 = {material_palette_secondary_80}
 neutral_tone_95 = {material_palette_neutral_95}
 ```
 
+## Modifiers
+
+Modifiers are a Pywal16 template feature, not variables added by KDE Material You Colors, but they work with every `material_` variable:
+
+```ini
+primary_hex = {material_primary}
+primary_rgb = {material_primary.rgb}
+primary_rgba = {material_primary.rgba}
+primary_without_hash = {material_primary.strip}
+```
+
 Pywal16 renders user templates to its cache directory when colors are updated. Refer to the [Pywal16 documentation](https://github.com/eylles/pywal16) for general template syntax and configuration.
