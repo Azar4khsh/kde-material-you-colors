@@ -11,6 +11,44 @@ from kde_material_you_colors.utils.color_utils import (
 from kde_material_you_colors.utils import string_utils
 
 
+def pywal_material_variables(colors_light, colors_dark, extras, palettes, mode):
+    """Material You variables exposed to Pywal16 templates.
+
+    Everything is prefixed with ``material_`` so it can't collide with Pywal's
+    own variables (``background``, ``color1``...).
+
+    Args:
+        colors_light (dict): Material You roles of the light scheme
+        colors_dark (dict): Material You roles of the dark scheme
+        extras (dict): custom semantic colors (link, visited, negative...)
+        palettes (dict): tonal palettes, each one a list of hex colors
+        mode (str): "light" or "dark", the scheme Pywal is currently using
+
+    Returns:
+        dict: variable name -> hex color
+    """
+    active = colors_light if mode == "light" else colors_dark
+    variables = {}
+    # Both schemes, for templates that manage light/dark on their own
+    variables.update({f"material_light_{k}": v for k, v in colors_light.items()})
+    variables.update({f"material_dark_{k}": v for k, v in colors_dark.items()})
+    # Custom semantic colors for both modes, plus the one matching `mode`
+    for role, modes in extras.items():
+        for m in ("light", "dark"):
+            for variant, color in modes[m].items():
+                variables[f"material_custom_{role}_{m}_{variant}"] = color
+    for role, modes in extras.items():
+        for variant, color in modes[mode].items():
+            variables[f"material_custom_{role}_active_{variant}"] = color
+    # Roles of the active scheme
+    variables.update({f"material_{k}": v for k, v in active.items()})
+    # Tonal palettes (same for light and dark)
+    for palette_name, palette in palettes.items():
+        for tone, color in enumerate(palette):
+            variables[f"material_palette_{palette_name}_{tone}"] = color
+    return variables
+
+
 class ThemeConfig:
     def __init__(
         self,
@@ -552,38 +590,9 @@ inactiveForeground={colors_dark['onSecondaryContainer']}
                     pywal_colors_light[0], tones_secondary[25], 0.88
                 ),
                 "cursor": colors_dark["onSurface"],
-                # Expose both semantic schemes to templates that manage their
-                # own light/dark mode independently of the active Plasma mode.
-                **{
-                    f"material_light_{name}": color
-                    for name, color in colors_light.items()
-                },
-                **{
-                    f"material_dark_{name}": color
-                    for name, color in colors_dark.items()
-                },
-                # Expose the project's custom semantic colors for both modes.
-                **{
-                    f"material_custom_{role}_{mode}_{variant}": color
-                    for role, modes in extras.items()
-                    for mode in ("light", "dark")
-                    for variant, color in modes[mode].items()
-                },
-                **{
-                    f"material_custom_{role}_active_{variant}": color
-                    for role, modes in extras.items()
-                    for variant, color in modes["light"].items()
-                },
-                # Keep Material You roles separate from Pywal's own color names.
-                **{
-                    f"material_{name}": color
-                    for name, color in colors_light.items()
-                },
-                **{
-                    f"material_palette_{palette_name}_{tone}": color
-                    for palette_name, palette in colors["palettes"].items()
-                    for tone, color in enumerate(palette)
-                },
+                **pywal_material_variables(
+                    colors_light, colors_dark, extras, colors["palettes"], "light"
+                ),
             },
             "colors": {
                 "color0": pywal_colors_light[0],
@@ -636,38 +645,9 @@ inactiveForeground={colors_dark['onSecondaryContainer']}
                     pywal_colors_dark[0], tones_secondary[90], 0.88
                 ),
                 "cursor": colors_dark["onSurface"],
-                # Expose both semantic schemes to templates that manage their
-                # own light/dark mode independently of the active Plasma mode.
-                **{
-                    f"material_light_{name}": color
-                    for name, color in colors_light.items()
-                },
-                **{
-                    f"material_dark_{name}": color
-                    for name, color in colors_dark.items()
-                },
-                # Expose the project's custom semantic colors for both modes.
-                **{
-                    f"material_custom_{role}_{mode}_{variant}": color
-                    for role, modes in extras.items()
-                    for mode in ("light", "dark")
-                    for variant, color in modes[mode].items()
-                },
-                **{
-                    f"material_custom_{role}_active_{variant}": color
-                    for role, modes in extras.items()
-                    for variant, color in modes["dark"].items()
-                },
-                # Keep Material You roles separate from Pywal's own color names.
-                **{
-                    f"material_{name}": color
-                    for name, color in colors_dark.items()
-                },
-                **{
-                    f"material_palette_{palette_name}_{tone}": color
-                    for palette_name, palette in colors["palettes"].items()
-                    for tone, color in enumerate(palette)
-                },
+                **pywal_material_variables(
+                    colors_light, colors_dark, extras, colors["palettes"], "dark"
+                ),
             },
             "colors": {
                 "color0": pywal_colors_dark[0],
