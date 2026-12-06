@@ -552,6 +552,28 @@ inactiveForeground={colors_dark['onSecondaryContainer']}
                     pywal_colors_light[0], tones_secondary[25], 0.88
                 ),
                 "cursor": colors_dark["onSurface"],
+                # Expose both semantic schemes to templates that manage their
+                # own light/dark mode independently of the active Plasma mode.
+                **{
+                    f"material_light_{name}": color
+                    for name, color in colors_light.items()
+                },
+                **{
+                    f"material_dark_{name}": color
+                    for name, color in colors_dark.items()
+                },
+                # Expose the project's custom semantic colors for both modes.
+                **{
+                    f"material_custom_{role}_{mode}_{variant}": color
+                    for role, modes in extras.items()
+                    for mode in ("light", "dark")
+                    for variant, color in modes[mode].items()
+                },
+                **{
+                    f"material_custom_{role}_active_{variant}": color
+                    for role, modes in extras.items()
+                    for variant, color in modes["light"].items()
+                },
                 # Keep Material You roles separate from Pywal's own color names.
                 **{
                     f"material_{name}": color
@@ -614,6 +636,28 @@ inactiveForeground={colors_dark['onSecondaryContainer']}
                     pywal_colors_dark[0], tones_secondary[90], 0.88
                 ),
                 "cursor": colors_dark["onSurface"],
+                # Expose both semantic schemes to templates that manage their
+                # own light/dark mode independently of the active Plasma mode.
+                **{
+                    f"material_light_{name}": color
+                    for name, color in colors_light.items()
+                },
+                **{
+                    f"material_dark_{name}": color
+                    for name, color in colors_dark.items()
+                },
+                # Expose the project's custom semantic colors for both modes.
+                **{
+                    f"material_custom_{role}_{mode}_{variant}": color
+                    for role, modes in extras.items()
+                    for mode in ("light", "dark")
+                    for variant, color in modes[mode].items()
+                },
+                **{
+                    f"material_custom_{role}_active_{variant}": color
+                    for role, modes in extras.items()
+                    for variant, color in modes["dark"].items()
+                },
                 # Keep Material You roles separate from Pywal's own color names.
                 **{
                     f"material_{name}": color

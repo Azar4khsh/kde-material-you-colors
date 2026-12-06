@@ -66,6 +66,11 @@ When Pywal integration is enabled (`pywal = True` in the configuration), KDE Mat
 
 Alongside Pywal's usual variables, the complete Material You scheme is available to templates with the `material_` prefix. The prefix avoids collisions with Pywal's own variables; for example, `{material_background}` is the Material You background role, while `{background}` remains Pywal's terminal background.
 
+Templates can also access both Light and Dark schemes independently of the active Plasma mode using `{material_light_<role>}` and `{material_dark_<role>}`. Existing `{material_<role>}` variables continue to represent the active scheme.
+
+Custom colors are available through `{material_custom_<role>_<mode>_<variant>}`, where `<role>` is the custom color name (e.g. `link`), `<mode>` is `light` or `dark`, and `<variant>` is `color`, `onColor`, `container`, or `onContainer`.
+For the currently active scheme, use `{material_custom_<role>_active_<variant>}`.
+
 Example template:
 
 ```ini
@@ -74,6 +79,10 @@ foreground = {material_onSurface}
 accent = {material_primary}
 accent_text = {material_onPrimary}
 surface_container = {material_surfaceContainer}
+light_primary = {material_light_primary}
+dark_primary = {material_dark_primary}
+link_light = {material_custom_link_light_color}
+link_dark = {material_custom_link_dark_color}
 ```
 
 The suffix is the case-sensitive Material You role name. The exact set depends on the installed Material Color Utilities version; the current roles are:
@@ -88,7 +97,7 @@ The suffix is the case-sensitive Material You role name. The exact set depends o
 
 #### Tonal palette variables
 
-KMYC also exports every generated tone from its six Material You tonal palettes. Use the variable format `{material_palette_<palette>_<tone>}`. The current implementation generates tone indices from `0` through `99` (inclusive).
+KDE Material You Colors also exports every generated tone from its six Material You tonal palettes. Use the variable format `{material_palette_<palette>_<tone>}`. The current implementation generates tone indices from `0` through `99` (inclusive).
 
 Available palette names:
 
